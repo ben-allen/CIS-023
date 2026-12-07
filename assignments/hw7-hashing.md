@@ -11,7 +11,7 @@ In this assignment you'll:
 - write `delete`, the version that re-inserts the rest of the cluster
 - measure how many probes a search really takes, and compare with Knuth's formulas
 - trace a small hash table by hand
-- (extra credit) settle an old argument: do any two bird names use exactly the same letters?
+- (extra credit) find the fishes whose names are anagrams of each other
 
 | | Due | What's due |
 |---|---|---|
@@ -40,7 +40,7 @@ You should now see a package called `hw7` inside `src`, with these files in it:
 | `LinearProbingHashST.java` | The book's linear-probing hash table. The constructors, `hash`, `size`, `keys`, and a few helpers are done. **You write the methods marked `TODO`.** |
 | `HW7Client.java` | Tests Parts 1–4. |
 | `ProbeExperiment.java` | The experiment for Part 4. |
-| `Anagrams.java` and `birds.txt` | The extra credit. |
+| `Anagrams.java` and `fish.txt` | The extra credit. |
 
 Right-click `HW7Client.java` and choose **Run As → Java Application**. Every test should say `FAIL` for now, ending with `0 of 12 tests passed`. That's expected.
 
@@ -208,16 +208,16 @@ In a plain text file called `trace.txt`, answer the following. Start with an emp
 
 Work these out by hand first. Then you're welcome to check your answers with your own code: `HW7Client.Letter` lets you make keys with any hash you like, like `new HW7Client.Letter("B", 3)`.
 
-## Extra credit: bird anagrams (up to 2 points)
+## Extra credit: fish anagrams (up to 2 points)
 
-Two names are **anagrams** when they use exactly the same letters: "parrot" and "raptor", for example, are both birds. (Well, both kinds of bird.) Are there two actual species whose names are anagrams of each other?
+Two names are **anagrams** when they use exactly the same letters: "parrot" and "raptor", for example, are both kinds of bird. Are there fish whose names are anagrams of each other?
 
-`birds.txt` lists the English names of all 11,131 bird species in AviList, the global checklist of the world's birds. `Anagrams.java` reads it and looks for anagrams, using **your** hash table. Write two methods:
+`fish.txt` lists 24,821 English names of fishes, from FishBase. `Anagrams.java` reads it and looks for anagrams, using **your** hash table. Write two methods:
 
 - **`anagramKey(s)`**: the letters of `s`, in lowercase and sorted, with everything that isn't a letter removed (use `Character.isLetter`). Two anagrams have the same key: `anagramKey("Raptor")` and `anagramKey("parrot")` are both `"aoprrt"`. To sort the letters, put them in a `char[]` and use `Arrays.sort`.
 - **`group(items)`**: a `LinearProbingHashST<String, ArrayList<String>>` in which each anagram key's value is the list of the **different** items that have that key. For each item: compute its key; `get` that key's list; if there isn't one yet, make a new, empty `ArrayList` and `put` it; then add the item to the list if it isn't already there.
 
-Run `Anagrams`. It checks the whole names first, then the individual words in the names. Paste its output into a file called `anagrams.txt`, and answer: what did you find? Which pair of words is your favorite?
+Run `Anagrams`. It prints every group of two or more fish names that are anagrams of each other. Paste its output into a file called `anagrams.txt`, and answer: which pair is your favorite, and why? (Look a couple of them up. Some are very different fish.)
 
 ## Points
 
@@ -243,4 +243,4 @@ This assignment is worth 20 points, plus up to 2 points of extra credit.
 
 ---
 
-*`birds.txt`: AviList Core Team. 2025. AviList: The Global Avian Checklist, v2025. https://doi.org/10.2173/avilist.v2025. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*`fish.txt`: names from Froese, R. and D. Pauly, editors, FishBase, [www.fishbase.org](https://www.fishbase.org), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Collected by Collin Gross; cleaned up for this course.*
